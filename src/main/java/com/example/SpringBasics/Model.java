@@ -1,0 +1,27 @@
+package com.example.SpringBasics;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+@Document(collection="Users")
+public class Model{
+    @Id
+    private  String id;
+    private  String name;
+    private   int age;
+
+    public Model(String name,int age){
+        this.name=name;
+        this.age=age;   
+    }
+    public String getName(){
+        return name;
+    }
+    public int getAge(){
+        return age; 
+    }
+
+    public String getId(){
+        return id;
+    }
+
+}
