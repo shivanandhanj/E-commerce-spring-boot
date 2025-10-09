@@ -1,22 +1,29 @@
 package com.example.SpringBasics;
+
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Service;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.*;
-@Service
+
+
 @RestController
 @RequestMapping("api/users")
 public class GreetingService {
 
     private final ModelRepository modelRepository;
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
 
     public GreetingService(ModelRepository modelRepository) {
         this.modelRepository = modelRepository;
@@ -34,6 +41,7 @@ public class GreetingService {
 
     @PostMapping
     public Model createUser(@RequestBody Model user) {
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
         System.out.println("User data:"+user.getName()+" "+user.getAge());
         return modelRepository.save(user);
     }
